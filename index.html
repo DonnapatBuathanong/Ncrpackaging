@@ -2,157 +2,125 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>มากกว่า 500 แบรนด์ที่ไว้วางใจเรา</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ncrpacking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --white:#ffffff; --gray:#666666; --black:#111111; --red:#990000;
-  --fs-lg:28px; --fs-md:14px; --fs-sm:8px;
-  --radius:8px;
-  color-scheme: light;
-  box-sizing:border-box;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font-family:"Noto Sans Thai",system-ui,sans-serif;
-  font-size:var(--fs-md);
-  color:var(--black);
-  background:var(--white);
-}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;font-family:"Noto Sans Thai",sans-serif;color:#000}
+#stage{position:relative;width:1440px;height:4700px;overflow:hidden;transform-origin:top left}
+.a{position:absolute}
+img{display:block;object-fit:cover}
+a{text-decoration:none;color:inherit}
+.pill{display:flex;align-items:center;justify-content:center;border-radius:100px}
 
-/* ---------- แถบนำทาง ---------- */
-.nav{
-  position:fixed; z-index:10;
-  top:calc(16px + env(safe-area-inset-top,0px));
-  left:50%; transform:translateX(-50%);
-  max-width:calc(100% - 24px);
-  display:flex; justify-content:center; gap:28px;
-  padding:12px 28px;
-  background:rgba(255,255,255,.45);
-  -webkit-backdrop-filter:blur(16px);
-  backdrop-filter:blur(16px);
-  border:none; border-radius:var(--radius);
-  overflow-x:auto; white-space:nowrap;
-}
-.nav a{
-  color:#000; text-decoration:none;
-  font-size:var(--fs-md); font-weight:300;
-}
-.nav a:hover{font-weight:400}
+/* nav */
+#nav{position:absolute;z-index:10;left:35px;top:20px;width:1370px;height:50px;border-radius:100px;
+  background:rgba(205,205,205,.55);-webkit-backdrop-filter:blur(60px);backdrop-filter:blur(60px)}
+#nav .logo{position:absolute;left:5px;top:5px;width:240px;height:40px;background:#fff;border-radius:100px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#000}
+#nav .logo i{font-style:normal;color:#c10000}
+#nav ul{position:absolute;left:50%;top:0;height:50px;transform:translateX(-50%);display:flex;gap:48px;list-style:none;align-items:center}
+#nav ul a{font-size:16px;color:#000}
+#nav .line{position:absolute;right:5px;top:5px;width:115px;height:40px;background:#fff;color:#16A700;
+  border:1px solid #16A700;font-size:16px}
 
-/* ปุ่ม LINE OA (แถวเดียวกับแถบนำทาง อยู่ขวามือ แยกกรอบ) */
-.line-btn{
-  position:fixed; z-index:10;
-  top:calc(16px + env(safe-area-inset-top,0px));
-  right:20px;
-  display:inline-flex; align-items:center;
-  padding:12px 20px;
-  background:#06C755; color:#ffffff;
-  font-family:inherit; font-size:var(--fs-md); font-weight:400; line-height:1.5;
-  text-decoration:none;
-  border:none; border-radius:var(--radius);
-}
-@media (max-width:720px){
-  .nav{left:12px; transform:none; max-width:calc(100% - 132px); justify-content:flex-start; gap:20px; padding:12px 18px}
-  .line-btn{right:12px; padding:12px 14px}
-}
+/* hero */
+#hero{left:0;top:0;width:1440px;height:850px}
+#hero-title{left:0;top:100px;width:1440px;text-align:center;font-size:36px;font-weight:700;line-height:1.4}
+#hero-title span{display:inline-block;background:linear-gradient(90deg,#000 15%,#FF0000 45%,#000 75%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+#cta-quote{left:640px;top:670px;width:160px;height:50px;background:#c10000;border:1px solid #fff;color:#fff;font-size:16px;font-weight:700}
+#product-bar{left:356px;top:745px;width:730px;height:45px;background:rgba(217,217,217,.2);
+  -webkit-backdrop-filter:blur(60px);backdrop-filter:blur(60px);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:16px;color:#000;white-space:nowrap}
 
-/* ---------- หน้าปก ---------- */
-.hero{
-  min-height:100vh; min-height:100svh;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; gap:16px;
-  padding:96px 20px 48px;
-  background:#999 url("IMG_2051.jpeg") center/cover no-repeat;
-}
-.hero h1{
-  margin:0;
-  font-size:var(--fs-lg); font-weight:400;
-  background:linear-gradient(90deg,#111111 0%,#990000 50%,#ffffff 100%);
-  -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color:transparent; color:transparent;
-}
-.hero p{margin:0; font-size:12px; color:var(--gray)}
-.cta{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:8px}
-.btn{
-  display:inline-block; padding:10px 24px;
-  font-family:inherit; font-size:var(--fs-md);
-  border-radius:var(--radius); text-decoration:none; cursor:pointer;
-}
-.btn-primary{background:var(--red); color:#000; border:1px solid var(--red)}
-.btn-outline{background:transparent; color:#000; border:1px solid #000}
-
-/* ---------- บอดี้ ---------- */
-.body{background:var(--white); padding:64px 20px}
-.grid{
-  max-width:1100px; margin:0 auto;
-  display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
-}
-.card{margin:0; text-align:center}
-.card .frame{
-  aspect-ratio:1/1; width:100%;
-  border-radius:var(--radius); overflow:hidden; background:#f2f2f2;
-}
-.card img{width:100%; height:100%; object-fit:cover; display:block}
-.card figcaption{margin-top:8px; font-size:12px; color:var(--gray); text-align:center}
-@media (max-width:720px){ .grid{grid-template-columns:repeat(2,1fr)} }
+/* text helpers */
+.t14{font-size:14px}.t16{font-size:16px;line-height:1.7}.t36{font-size:36px;font-weight:700;line-height:1.4}
+.w{width:520px}
+.btn-black{width:180px;height:50px;background:#000;color:#000;font-size:16px}
+.grad-g{display:inline-block;background:linear-gradient(180deg,#5ce668,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.val{width:272px;height:283px;background:#f7f7f7}
+.val img{width:100%;height:100%}
 </style>
 </head>
 <body>
+<div id="stage">
 
-<nav class="nav">
-  <a href="#home">หน้าหลัก</a>
-  <a href="#products">ผลิตภัณฑ์</a>
-  <a href="#contact">ติดต่อเรา</a>
-  <a href="#help">ช่วยเหลือ</a>
-  <a href="#about">เกี่ยวกับเรา</a>
-</nav>
+  <!-- NAV -->
+  <nav id="nav">
+    <a class="logo" href="#">ncrpack<i>i</i>ng</a>
+    <ul>
+      <li><a href="#">หน้าแรก</a></li>
+      <li><a href="#">ผลิตภัณฑ์</a></li>
+      <li><a href="#">ติดต่อเรา</a></li>
+      <li><a href="#">เกี่ยวกับเรา</a></li>
+    </ul>
+    <a class="line pill js-line" href="#">LineOA</a>
+  </nav>
 
-<a class="line-btn" id="line-btn" href="#">LINEOA</a>
+  <!-- HEAD -->
+  <img id="hero" class="a" src="C30E1446-E017-48EB-98E4-794994EF6CBE.png" alt="">
+  <h1 id="hero-title" class="a"><span>เรารับผลิตซองตามแบบของคุณ</span></h1>
+  <a id="cta-quote" class="a pill js-quote" href="#">ขอใบเสนอราคา</a>
+  <div id="product-bar" class="a">ถุงซิปล็อก | ถุงซีล 2 ด้าน ถึง 3 ด้าน | ถุงซีลก้นตั้ง | ถุงซีล 2 ด้าน พับข้าง | ถุงซีลติดฝาหรือติดจุก | ถุงติดวาว์ล</div>
 
-<header class="hero" id="home">
-  <h1>มากกว่า 500 แบรนด์ที่ไว้วางใจเรา</h1>
-  <p>กว่า 12 ปีที่เรารับผลิตบรรจุภัณฑ์แบบซองให้หลากหลายแบรนด์</p>
-  <div class="cta">
-    <a class="btn btn-primary" id="quote-btn" href="#">ขอใบเสนอราคา</a>
-    <a class="btn btn-outline" href="#products">ดูว่ามีอะไร</a>
+  <!-- BODY 1 -->
+  <img class="a" src="IMG_8023.jpeg" alt="" style="left:260px;top:884px;width:465px;height:420px">
+  <img class="a" src="IMG_8027.jpeg" alt="" style="left:747px;top:1154px;width:437px;height:554px">
+  <img class="a" src="IMG_8025.jpeg" alt="" style="left:260px;top:1519px;width:466px;height:414px">
+  <p class="a t14" style="left:754px;top:879px">การทำงาน</p>
+  <h2 class="a t36 w" style="left:754px;top:899px">ตลอดที่ผ่านมาเราไม่หยุดการพัฒนาเพื่อคุรภาพของสินค้าที่ดียิ่งขึ้น</h2>
+  <p class="a t16 w" style="left:754px;top:1059px">เราได้อัพเกรดและเพิ่มจำนวนเครื่องจักรอยู่ตลอดเวลาเพื่อให้สินค้าถึงมือธุรกิจของคุณให้ได้เร็วยิ่งขึ้น โดยไม่ลดคุณภาพของชิ้นงาน</p>
+
+  <!-- BODY 2 -->
+  <img class="a" src="DEE%20PUS%20-%2058.jpeg" alt="" style="left:260px;top:1990px;width:440px;height:540px">
+  <p class="a t16" style="left:734px;top:2057px">ตัวอย่างผลงานของเรา</p>
+  <h2 class="a t36" style="left:730px;top:2088px">ขอนำเสนอ</h2>
+  <p class="a t16 w" style="left:730px;top:2145px">สีแดงเด่นที่เป็ฯเอกลักษณ์ที่เตะตาและการผสมผสานกันระหว่างผิวสัมผัสแบบด้านดูดแสง ตัดกับผิวแบบเคลือบเงาทีทำให้ดูมีมิติมากยิ่งขึ้น</p>
+  <p class="a" style="left:492px;top:4542px;font-size:12px;color:#5e5e5e">Since 2021 Whery Well</p>
+
+  <!-- BODY 3 -->
+  <img class="a" src="DEE%20PUS%20-%2059.jpeg" alt="" style="left:730px;top:2580px;width:460px;height:420px">
+  <h2 class="a t36" style="left:256px;top:2600px">รายละเอียดดีไม่แพ้กัน</h2>
+  <p class="a t16" style="left:256px;top:2670px;width:440px">ซองซีลก้นตั้งมาในโทนสีชมพูโดเด่น พร้อมผสมผสานผิวสัมผัสแบบด้าน เคลือบเงาวัตถุตกแต่งบนผิวซอง สะท้อนแสงเงาโดดเด่นขึ้นมาจากผิวพื้นหลังแบบด้าน รายละเอียดบนผลไม้ที่โดดเด่น สีสันที่สดใส</p>
+  <a class="a pill btn-black js-more" href="#" style="left:256px;top:2861px;color:#fff">ดูผลงานของเราเพิ่มเติม</a>
+
+  <!-- BODY 4 -->
+  <img class="a" src="IMG_2120.jpeg" alt="" style="left:0;top:3151px;width:1440px;height:800px">
+  <h2 class="a t36" style="left:96px;top:3252px;color:#fff">มาเป็น<span class="grad-g">เพื่อน</span>บน<br><span class="grad-g">LineOA</span> กันเถอะ</h2>
+  <p class="a t16" style="left:96px;top:3347px;color:#ababab">เวลาคุณมีปัญหาอยากสอบถาม อยากปรึกษา<br>ขอใบเสนอราคา ใบกำกับภาษี<br>แค่ติดต่อเราผ่าน LineOA<br>ครบจบทุกการติดต่อสอบถามในที่เดียว</p>
+  <a class="a pill js-line" href="#" style="left:96px;top:3444px;width:103px;height:37px;background:#16a700;color:#fff;font-size:16px">เพิ่มเพื่อน</a>
+
+  <!-- BODY 5 -->
+  <h2 class="a t36" style="left:605px;top:4059px">ค่านิยมของเรา</h2>
+  <div class="a" style="left:262px;top:4140px;display:flex;gap:50px">
+    <div class="val"><!-- <img src="value1.jpg" alt=""> --></div>
+    <div class="val"><!-- <img src="value2.jpg" alt=""> --></div>
+    <div class="val"><!-- <img src="value3.jpg" alt=""> --></div>
   </div>
-</header>
-
-<main class="body" id="products">
-  <div class="grid">
-    <figure class="card">
-      <div class="frame"><img src="https://i.ibb.co/mrmdPmMR/DEE-PUS-13.jpg" alt="ถุงซิปล็อก"></div>
-      <figcaption>ถุงซิปล็อก</figcaption>
-    </figure>
-    <figure class="card">
-      <div class="frame"><img src="https://i.ibb.co/MkqjY6Qs/DEE-PUS-14.jpg" alt="ถุงซีลติดฝา"></div>
-      <figcaption>ถุงซีลติดฝา</figcaption>
-    </figure>
-    <figure class="card">
-      <div class="frame"><img src="https://i.ibb.co/Tn2ZRgx/DEE-PUS.jpg" alt="ถุงซีล 2 ด้าน"></div>
-      <figcaption>ถุงซีล 2 ด้าน</figcaption>
-    </figure>
-    <!-- กรอบที่ 4: ใส่รูปและข้อความภายหลัง -->
-    <figure class="card">
-      <div class="frame"></div>
-      <figcaption>&nbsp;</figcaption>
-    </figure>
-  </div>
-</main>
+</div>
 
 <script>
-  // ใส่ลิงก์ LINE OA ที่นี่ เช่น "https://lin.ee/xxxxxxx"
-  const LINE_OA_URL = "";
-  // ปุ่ม "ขอใบเสนอราคา" และปุ่ม "LINEOA" ใช้ลิงก์เดียวกัน
-  ["quote-btn", "line-btn"].forEach(function (id) {
-    const el = document.getElementById(id);
-    if (LINE_OA_URL) { el.href = LINE_OA_URL; el.target = "_blank"; el.rel = "noopener"; }
-  });
+/* ---- ใส่ลิงก์ที่นี่ภายหลัง / put links here later ---- */
+const LINKS = {
+  line:  "",  // LineOA (ปุ่ม LineOA บนแถบนำทาง + ปุ่ม "เพิ่มเพื่อน")
+  quote: "",  // ปุ่ม "ขอใบเสนอราคา"
+  more:  ""   // ปุ่ม "ดูผลงานของเราเพิ่มเติม"
+};
+for (const k in LINKS) document.querySelectorAll(".js-"+k).forEach(a=>{ if(LINKS[k]) a.href=LINKS[k]; });
+
+/* scale the 1440px design to fit the screen width */
+const stage=document.getElementById("stage");
+function fit(){
+  const s=window.innerWidth/1440;
+  stage.style.transform="scale("+s+")";
+  document.body.style.height=(4700*s)+"px";
+  document.body.style.overflowX="hidden";
+}
+addEventListener("resize",fit);fit();
 </script>
 </body>
 </html>
-
