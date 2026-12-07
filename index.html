@@ -16,9 +16,9 @@ h2,h3{line-height:1.4}
 .center{text-align:center;padding:0 16px}
 .center .title{margin-inline:auto}
 figcaption{font-size:12px;color:#5e5e5e;text-align:right;margin-top:6px}
-.nav{position:fixed;z-index:9;top:12px;left:50%;transform:translateX(-50%);width:min(1369px,calc(100% - 20px));height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 5px 0 20px;border:1px solid #cdcdcd;border-radius:100px;background:rgba(0,0,0,.06);backdrop-filter:blur(60px);-webkit-backdrop-filter:blur(60px);transition:opacity .35s,visibility .35s}
+.nav{position:fixed;z-index:9;top:12px;left:50%;transform:translateX(-50%);width:min(1369px,calc(100% - 20px));height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 5px;border:1px solid #cdcdcd;border-radius:100px;background:rgba(0,0,0,.06);backdrop-filter:blur(60px);-webkit-backdrop-filter:blur(60px);transition:opacity .35s,visibility .35s}
 .nav.hide{opacity:0;visibility:hidden}
-.logo img{width:230px;height:40px;border-radius:100px}
+.logo img{width:230px;height:auto;max-height:40px;object-fit:cover;background:none;border-radius:100px}
 .menu{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:32px;white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid;border-radius:100px}
 .oa{width:113px;height:40px;background:#fff;border-color:#16a700}
@@ -43,10 +43,11 @@ figcaption{font-size:12px;color:#5e5e5e;text-align:right;margin-top:6px}
 .work{display:grid;grid-template-columns:465px 500px;justify-content:center;gap:29px;padding:0 16px}
 .work img{width:100%;margin-bottom:15px}
 .work p{margin:14px 0 30px}
-.line{min-height:min(1080px,100vh);background:#000;color:#fff;display:flex;align-items:center;justify-content:center;gap:60px;padding:80px 16px}
+.line{position:relative;overflow:hidden;width:100%;min-height:max(1080px,100vh);background:#000;color:#fff}
+.line>div{position:absolute;z-index:1;top:278px;left:calc(50% - min(576px,40vw))}
 .line h2{font-size:36px}
 .line p{color:#ababab;margin:16px 0 24px}
-.line>img{width:min(750px,100%);background:none}
+.line>img{position:absolute;top:211px;left:calc(50% - min(417px,28.96vw));width:min(1179px,81.875vw);max-width:none;aspect-ratio:1179/650;background:none}
 .green{background:linear-gradient(90deg,#16a700,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .add{width:103px;height:37px;background:#16a700;border-color:#16a700}
 .values{display:flex;flex-wrap:wrap;justify-content:center;gap:50px;margin-top:36px}
@@ -55,10 +56,10 @@ figcaption{font-size:12px;color:#5e5e5e;text-align:right;margin-top:6px}
 .card p{font-size:20px;line-height:1.5}
 .visit{width:min(916px,calc(100% - 24px));margin-inline:auto}
 .panel{position:relative;height:345px;background:#f7f7f7;border-radius:25px}
-.panel h2{position:absolute;left:32px;top:30px;font-size:36px}
+.panel h2{position:absolute;left:35px;top:24px;font-size:36px;line-height:1.3}
 .panel>img{position:absolute;right:11px;top:22px;width:583px;height:301px;border-radius:12px}
-.panel p{position:absolute;right:30px;top:69px;width:221px;font-size:14px;background:rgba(255,255,255,.85);padding:10px;border-radius:8px}
-.actions{position:absolute;left:32px;top:205px;display:grid;gap:12px}
+.panel p{position:absolute;left:35px;top:88px;width:250px;font-size:14px;line-height:1.4}
+.actions{position:absolute;left:35px;top:222px;display:grid;gap:12px}
 .meet,.map{width:149px;height:42px;font-size:14px;background:#fff}
 .meet{color:#32a6ff}
 .visit small{display:block;text-align:right;font-size:12px;color:#41464b;margin-top:10px}
@@ -67,10 +68,10 @@ figcaption{font-size:12px;color:#5e5e5e;text-align:right;margin-top:6px}
 footer{max-width:722px;margin:0 auto;padding:0 16px 24px;font-size:12px;color:#41464b}
 footer ol{padding-left:18px;margin-bottom:8px}
 .boxes{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:20px 0;color:#5e5e5e}
-.boxes>div{background:#f7f7f7;padding:8px 12px;min-width:200px;line-height:1.5}
+.boxes>div{border-radius:10px;background:#f7f7f7;padding:8px 12px;min-width:200px;line-height:1.5}
 .boxes .go{display:flex;flex-direction:column;align-items:center;justify-content:center}
 .end{text-align:center;color:#000}
-.end img{width:169px;height:24px;object-fit:contain;margin:0 auto 6px;background:none}
+.end img{width:169px;height:auto;max-height:24px;object-fit:cover;margin:0 auto 6px;background:none}
 .blank{min-height:70vh;padding:120px 16px}
 .blank .title{margin:auto}
 @media(max-width:1020px){
@@ -81,12 +82,13 @@ footer ol{padding-left:18px;margin-bottom:8px}
  .split{flex-direction:column;align-items:center}
  .split>div{padding-top:0}
  .work{grid-template-columns:minmax(0,500px)}
- .line{flex-direction:column}
+ .line{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:80px 16px}
+ .line>div,.line>img{position:static}
+ .line>img{width:100%}
 }
 @media(max-width:800px){
  section{margin-bottom:80px}
- .logo img{width:100px;height:32px}
- .nav{padding-left:8px}
+ .logo img{width:100px;max-height:32px}
  .menu{position:static;transform:none;gap:10px;font-size:13px}
  .oa{width:72px;height:36px;font-size:13px}
  .title,.panel h2,.line h2{font-size:28px}
@@ -127,7 +129,7 @@ footer ol{padding-left:18px;margin-bottom:8px}
  <figure style="--w:475px;--r:475/463"><img src="Untitled design - 2.jpeg" alt=""><figcaption>Rayju Jelly</figcaption></figure>
 </section>
 <section class="work">
- <div><img src="Untitled design - 16.jpeg" alt="" style="aspect-ratio:465/620"><img src="Untitled design - 18.jpeg" alt="" style="aspect-ratio:466/414"></div>
+ <div><img src="Untitled design - 16.jpeg" alt="" style="aspect-ratio:465/620"><img src="Untitled design - 18.jpeg" alt="" style="height:auto;max-height:414px"></div>
  <div><span>การทำงาน</span><h2 class="title">ตลอดที่ผ่านมาเราไม่หยุดการ<br>พัฒนาเพื่อคุณภาพของสินค้า<br>ที่ดียิ่งขึ้น</h2>
  <p>เราได้อัพเกรดและเพิ่มจำนวนเครื่องจักรอยู่ตลอดเวลาเพื่อให้สินค้าถึงมือ<br>ธุรกิจของคุณได้เร็วยิ่งขึ้นโดยไม่ลดคุณภาพของชิ้นงาน</p>
  <img src="Untitled design - 17.jpeg" alt="" style="aspect-ratio:437/554;max-width:437px"></div>
