@@ -3,124 +3,209 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ncrpacking</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<title>หน้าแรก | ncrpackaging</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#fff;font-family:"Noto Sans Thai",sans-serif;color:#000}
-#stage{position:relative;width:1440px;height:4700px;overflow:hidden;transform-origin:top left}
-.a{position:absolute}
-img{display:block;object-fit:cover}
-a{text-decoration:none;color:inherit}
-.pill{display:flex;align-items:center;justify-content:center;border-radius:100px}
-
-/* nav */
-#nav{position:absolute;z-index:10;left:35px;top:20px;width:1370px;height:50px;border-radius:100px;
-  background:rgba(205,205,205,.55);-webkit-backdrop-filter:blur(60px);backdrop-filter:blur(60px)}
-#nav .logo{position:absolute;left:5px;top:5px;width:240px;height:40px;background:#fff;border-radius:100px;
-  display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#000}
-#nav .logo i{font-style:normal;color:#c10000}
-#nav ul{position:absolute;left:50%;top:0;height:50px;transform:translateX(-50%);display:flex;gap:48px;list-style:none;align-items:center}
-#nav ul a{font-size:16px;color:#000}
-#nav .line{position:absolute;right:5px;top:5px;width:115px;height:40px;background:#fff;color:#16A700;
-  border:1px solid #16A700;font-size:16px}
-
-/* hero */
-#hero{left:0;top:0;width:1440px;height:850px}
-#hero-title{left:0;top:100px;width:1440px;text-align:center;font-size:36px;font-weight:700;line-height:1.4}
-#hero-title span{display:inline-block;background:linear-gradient(90deg,#000 15%,#FF0000 45%,#000 75%);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-#cta-quote{left:640px;top:670px;width:160px;height:50px;background:#c10000;border:1px solid #fff;color:#fff;font-size:16px;font-weight:700}
-#product-bar{left:356px;top:745px;width:730px;height:45px;background:rgba(217,217,217,.2);
-  -webkit-backdrop-filter:blur(60px);backdrop-filter:blur(60px);border-radius:8px;
-  display:flex;align-items:center;justify-content:center;font-size:16px;color:#000;white-space:nowrap}
-
-/* text helpers */
-.t14{font-size:14px}.t16{font-size:16px;line-height:1.7}.t36{font-size:36px;font-weight:700;line-height:1.4}
-.w{width:520px}
-.btn-black{width:180px;height:50px;background:#000;color:#000;font-size:16px}
-.grad-g{display:inline-block;background:linear-gradient(180deg,#5ce668,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.val{width:272px;height:283px;background:#f7f7f7}
-.val img{width:100%;height:100%}
+body{font-family:'Noto Sans Thai',sans-serif;color:#000;background:#fff;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%;object-fit:cover;background:#eee}
+a{color:inherit;text-decoration:none}
+section{margin-bottom:140px}
+h2,h3{line-height:1.4}
+.title{font-size:36px;width:fit-content;max-width:100%;background:linear-gradient(90deg,#c10000,#000);-webkit-background-clip:text;background-clip:text;color:transparent}
+.center{text-align:center;padding:0 16px}
+.center .title{margin-inline:auto}
+figcaption{font-size:12px;color:#5e5e5e;text-align:right;margin-top:6px}
+.nav{position:fixed;z-index:9;top:12px;left:50%;transform:translateX(-50%);width:min(1369px,calc(100% - 20px));height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 5px 0 20px;border:1px solid #cdcdcd;border-radius:100px;background:rgba(0,0,0,.06);backdrop-filter:blur(60px);-webkit-backdrop-filter:blur(60px);transition:opacity .35s,visibility .35s}
+.nav.hide{opacity:0;visibility:hidden}
+.logo img{width:230px;height:40px;border-radius:100px}
+.menu{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:32px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid;border-radius:100px}
+.oa{width:113px;height:40px;background:#fff;border-color:#16a700}
+.hero{position:relative}
+.hero>img{width:100%;min-height:620px}
+.hero h1{position:absolute;top:104px;width:100%;padding:0 16px;text-align:center;font-size:clamp(28px,4vw,48px);line-height:1.5}
+.red{background:linear-gradient(90deg,#ff2a2a,#8b0000);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-cta{position:absolute;bottom:40px;width:100%;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:0 16px}
+.hero-cta small{font-size:12px}
+.quote{width:158px;height:50px;background:#c10000;color:#fff;border-color:#fff}
+.products{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;margin-top:30px}
+.products img{width:250px;height:250px;border-radius:25px}
+.products figcaption{font-size:16px;color:#000;text-align:center;margin-top:17px}
+.wrap{max-width:860px;margin-inline:auto;padding:0 16px}
+.tall{width:min(420px,100%);margin:24px 0 0 auto}
+.tall img{width:100%;aspect-ratio:420/612}
+.split{display:flex;justify-content:center;align-items:flex-start;gap:55px;padding:0 16px}
+.split figure{width:var(--w);max-width:100%}
+.split figure img{width:100%;aspect-ratio:var(--r)}
+.split>div{max-width:480px;padding-top:80px}
+.split span,.work span{font-size:14px}
+.work{display:grid;grid-template-columns:465px 500px;justify-content:center;gap:29px;padding:0 16px}
+.work img{width:100%;margin-bottom:15px}
+.work p{margin:14px 0 30px}
+.line{min-height:min(1080px,100vh);background:#000;color:#fff;display:flex;align-items:center;justify-content:center;gap:60px;padding:80px 16px}
+.line h2{font-size:36px}
+.line p{color:#ababab;margin:16px 0 24px}
+.line>img{width:min(750px,100%);background:none}
+.green{background:linear-gradient(90deg,#16a700,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.add{width:103px;height:37px;background:#16a700;border-color:#16a700}
+.values{display:flex;flex-wrap:wrap;justify-content:center;gap:50px;margin-top:36px}
+.card{width:272px;min-height:287px;padding:16px;background:#f7f7f7;border-radius:25px}
+.card img{width:240px;height:150px;border-radius:12px;margin-bottom:14px}
+.card p{font-size:20px;line-height:1.5}
+.visit{width:min(916px,calc(100% - 24px));margin-inline:auto}
+.panel{position:relative;height:345px;background:#f7f7f7;border-radius:25px}
+.panel h2{position:absolute;left:32px;top:30px;font-size:36px}
+.panel>img{position:absolute;right:11px;top:22px;width:583px;height:301px;border-radius:12px}
+.panel p{position:absolute;right:30px;top:69px;width:221px;font-size:14px;background:rgba(255,255,255,.85);padding:10px;border-radius:8px}
+.actions{position:absolute;left:32px;top:205px;display:grid;gap:12px}
+.meet,.map{width:149px;height:42px;font-size:14px;background:#fff}
+.meet{color:#32a6ff}
+.visit small{display:block;text-align:right;font-size:12px;color:#41464b;margin-top:10px}
+.visit h3{font-size:20px;margin:40px 0 10px;padding-left:117px}
+.clients{width:100%;height:176px;object-fit:contain;background:none}
+footer{max-width:722px;margin:0 auto;padding:0 16px 24px;font-size:12px;color:#41464b}
+footer ol{padding-left:18px;margin-bottom:8px}
+.boxes{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:20px 0;color:#5e5e5e}
+.boxes>div{background:#f7f7f7;padding:8px 12px;min-width:200px;line-height:1.5}
+.boxes .go{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.end{text-align:center;color:#000}
+.end img{width:169px;height:24px;object-fit:contain;margin:0 auto 6px;background:none}
+.blank{min-height:70vh;padding:120px 16px}
+.blank .title{margin:auto}
+@media(max-width:1020px){
+ .panel{height:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+ .panel h2,.panel>img,.panel p,.actions{position:static;width:100%}
+ .panel>img{height:auto}
+ .actions{justify-items:center}
+ .split{flex-direction:column;align-items:center}
+ .split>div{padding-top:0}
+ .work{grid-template-columns:minmax(0,500px)}
+ .line{flex-direction:column}
+}
+@media(max-width:800px){
+ section{margin-bottom:80px}
+ .logo img{width:100px;height:32px}
+ .nav{padding-left:8px}
+ .menu{position:static;transform:none;gap:10px;font-size:13px}
+ .oa{width:72px;height:36px;font-size:13px}
+ .title,.panel h2,.line h2{font-size:28px}
+ .visit h3{padding:0}
+ .clients{height:auto}
+}
 </style>
 </head>
 <body>
-<div id="stage">
+<div id="site-nav"></div>
+<main>
+<div id="home">
 
-  <!-- NAV -->
-  <nav id="nav">
-    <a class="logo" href="#">ncrpack<i>i</i>ng</a>
-    <ul>
-      <li><a href="#">หน้าแรก</a></li>
-      <li><a href="#">ผลิตภัณฑ์</a></li>
-      <li><a href="#">ติดต่อเรา</a></li>
-      <li><a href="#">เกี่ยวกับเรา</a></li>
-    </ul>
-    <a class="line pill js-line" href="#">LineOA</a>
-  </nav>
-
-  <!-- HEAD -->
-  <img id="hero" class="a" src="C30E1446-E017-48EB-98E4-794994EF6CBE.png" alt="">
-  <h1 id="hero-title" class="a"><span>เรารับผลิตซองตามแบบของคุณ</span></h1>
-  <a id="cta-quote" class="a pill js-quote" href="#">ขอใบเสนอราคา</a>
-  <div id="product-bar" class="a">ถุงซิปล็อก | ถุงซีล 2 ด้าน ถึง 3 ด้าน | ถุงซีลก้นตั้ง | ถุงซีล 2 ด้าน พับข้าง | ถุงซีลติดฝาหรือติดจุก | ถุงติดวาว์ล</div>
-
-  <!-- BODY 1 -->
-  <img class="a" src="IMG_8023.jpeg" alt="" style="left:260px;top:884px;width:465px;height:420px">
-  <img class="a" src="IMG_8027.jpeg" alt="" style="left:747px;top:1154px;width:437px;height:554px">
-  <img class="a" src="IMG_8025.jpeg" alt="" style="left:260px;top:1519px;width:466px;height:414px">
-  <p class="a t14" style="left:754px;top:879px">การทำงาน</p>
-  <h2 class="a t36 w" style="left:754px;top:899px">ตลอดที่ผ่านมาเราไม่หยุดการพัฒนาเพื่อคุรภาพของสินค้าที่ดียิ่งขึ้น</h2>
-  <p class="a t16 w" style="left:754px;top:1059px">เราได้อัพเกรดและเพิ่มจำนวนเครื่องจักรอยู่ตลอดเวลาเพื่อให้สินค้าถึงมือธุรกิจของคุณให้ได้เร็วยิ่งขึ้น โดยไม่ลดคุณภาพของชิ้นงาน</p>
-
-  <!-- BODY 2 -->
-  <img class="a" src="DEE%20PUS%20-%2058.jpeg" alt="" style="left:260px;top:1990px;width:440px;height:540px">
-  <p class="a t16" style="left:734px;top:2057px">ตัวอย่างผลงานของเรา</p>
-  <h2 class="a t36" style="left:730px;top:2088px">ขอนำเสนอ</h2>
-  <p class="a t16 w" style="left:730px;top:2145px">สีแดงเด่นที่เป็ฯเอกลักษณ์ที่เตะตาและการผสมผสานกันระหว่างผิวสัมผัสแบบด้านดูดแสง ตัดกับผิวแบบเคลือบเงาทีทำให้ดูมีมิติมากยิ่งขึ้น</p>
-  <p class="a" style="left:492px;top:4542px;font-size:12px;color:#5e5e5e">Since 2021 Whery Well</p>
-
-  <!-- BODY 3 -->
-  <img class="a" src="DEE%20PUS%20-%2059.jpeg" alt="" style="left:730px;top:2580px;width:460px;height:420px">
-  <h2 class="a t36" style="left:256px;top:2600px">รายละเอียดดีไม่แพ้กัน</h2>
-  <p class="a t16" style="left:256px;top:2670px;width:440px">ซองซีลก้นตั้งมาในโทนสีชมพูโดเด่น พร้อมผสมผสานผิวสัมผัสแบบด้าน เคลือบเงาวัตถุตกแต่งบนผิวซอง สะท้อนแสงเงาโดดเด่นขึ้นมาจากผิวพื้นหลังแบบด้าน รายละเอียดบนผลไม้ที่โดดเด่น สีสันที่สดใส</p>
-  <a class="a pill btn-black js-more" href="#" style="left:256px;top:2861px;color:#fff">ดูผลงานของเราเพิ่มเติม</a>
-
-  <!-- BODY 4 -->
-  <img class="a" src="IMG_2120.jpeg" alt="" style="left:0;top:3151px;width:1440px;height:800px">
-  <h2 class="a t36" style="left:96px;top:3252px;color:#fff">มาเป็น<span class="grad-g">เพื่อน</span>บน<br><span class="grad-g">LineOA</span> กันเถอะ</h2>
-  <p class="a t16" style="left:96px;top:3347px;color:#ababab">เวลาคุณมีปัญหาอยากสอบถาม อยากปรึกษา<br>ขอใบเสนอราคา ใบกำกับภาษี<br>แค่ติดต่อเราผ่าน LineOA<br>ครบจบทุกการติดต่อสอบถามในที่เดียว</p>
-  <a class="a pill js-line" href="#" style="left:96px;top:3444px;width:103px;height:37px;background:#16a700;color:#fff;font-size:16px">เพิ่มเพื่อน</a>
-
-  <!-- BODY 5 -->
-  <h2 class="a t36" style="left:605px;top:4059px">ค่านิยมของเรา</h2>
-  <div class="a" style="left:262px;top:4140px;display:flex;gap:50px">
-    <div class="val"><!-- <img src="value1.jpg" alt=""> --></div>
-    <div class="val"><!-- <img src="value2.jpg" alt=""> --></div>
-    <div class="val"><!-- <img src="value3.jpg" alt=""> --></div>
-  </div>
+<section class="hero">
+ <img src="Untitled design - 1.jpeg" alt="">
+ <h1>เรารับผลิต<span class="red">ซองบรรจุภัณฑ์</span>ตามแบบของคุณ</h1>
+ <div class="hero-cta"><a class="btn quote" href="https://line.me/R/oaMessage/%40110cccci/?ขอใบเสนอราคา">ขอใบเสนอราคา</a>
+ <small>คุณสามารถกดขอใบเสนอราคาได้เลย หากคุณกำลังสนใจหรือต้องการคำปรึกษา</small></div>
+</section>
+<section class="center">
+ <h2 class="title">สิ่งที่เรามี</h2>
+ <p>คุณสามารถนำทุกสิ่งทุกอย่างด้านล่างนี้มาคัสตอมได้</p>
+ <div class="products"><figure><img src="Untitled design - 8.jpeg" alt="ถุงซิปล็อก"><figcaption>ถุงซิปล็อก</figcaption></figure><figure><img src="Untitled design - 7.jpeg" alt="ถุงติดจุก"><figcaption>ถุงติดจุก</figcaption></figure><figure><img src="Untitled design - 5.jpeg" alt="ถุงซีลกลางพับข้าง"><figcaption>ถุงซีลกลางพับข้าง</figcaption></figure><figure><img src="Untitled design - 6.jpeg" alt="ถุงติดวาล์ว"><figcaption>ถุงติดวาล์ว</figcaption></figure><figure><img src="Untitled design - 9.jpeg" alt="ซองซีล 3-4 ด้าน"><figcaption>ซองซีล 3-4 ด้าน</figcaption></figure></div>
+</section>
+<section class="wrap">
+ <h2 class="title">เติมซิป ใส่จุก เพิ่มวาล์ว พับข้าง ตั้งตรง</h2>
+ <p>เราไม่ได้จำกัดรูปร่างสินค้าหรือฟีเจอร์ของเราอย่างตายตัว<br>ไม่ว่าคุณต้องการบรรจุภัณฑ์แบบไหน ใส่อะไร<br>คุณก็สามารถเติมแต่งได้ตลอด</p>
+ <figure class="tall"><img src="Untitled design - 4.jpeg" alt=""><figcaption>Generated by ChatGPT</figcaption></figure>
+</section>
+<section class="split">
+ <figure style="--w:557px;--r:557/589"><img src="Untitled design - 3.jpeg" alt=""><figcaption>Since 2021 Whery Well</figcaption></figure>
+ <div><span>ตัวอย่างผลงานจริงของเรา</span><h2 class="title">ขอนำเสนอ</h2>
+ <p>สีแดงเด่นที่เป็นเอกลักษณ์ที่เตะตาและการผสมผสานกันระหว่างพื้นผิว<br>แบบด้านที่ดูดแสง ตัดกับผิวเคลือบแบบเงา ที่ทำให้ดูมีมิติมากยิ่งขึ้น</p></div>
+</section>
+<section class="split">
+ <div><h2 class="title">รายละเอียดไม่แพ้กัน</h2>
+ <p>ซองซีลก้นตั้ง ที่สั่งทำสี ชมพู แดง ส้ม พร้อมผิวพื้นหลังแบบด้านละเอียด<br>ในขณะที่มีการเคลือบเงาบนฟอนต์ และรูปวัตถุตกแต่งให้เล่นแสงเงา<br>ที่โดดเด่นบนพื้นหลังแบบผิวด้าน ที่ทำให้ส่วนที่เคลือบดูโดดขึ้นมา</p></div>
+ <figure style="--w:475px;--r:475/463"><img src="Untitled design - 2.jpeg" alt=""><figcaption>Rayju Jelly</figcaption></figure>
+</section>
+<section class="work">
+ <div><img src="Untitled design - 16.jpeg" alt="" style="aspect-ratio:465/620"><img src="Untitled design - 18.jpeg" alt="" style="aspect-ratio:466/414"></div>
+ <div><span>การทำงาน</span><h2 class="title">ตลอดที่ผ่านมาเราไม่หยุดการ<br>พัฒนาเพื่อคุณภาพของสินค้า<br>ที่ดียิ่งขึ้น</h2>
+ <p>เราได้อัพเกรดและเพิ่มจำนวนเครื่องจักรอยู่ตลอดเวลาเพื่อให้สินค้าถึงมือ<br>ธุรกิจของคุณได้เร็วยิ่งขึ้นโดยไม่ลดคุณภาพของชิ้นงาน</p>
+ <img src="Untitled design - 17.jpeg" alt="" style="aspect-ratio:437/554;max-width:437px"></div>
+</section>
+<section class="line">
+ <div><h2>มาเป็น<span class="green">เพื่อน</span>บน<br><span class="green">LineOA</span> กันเถอะ</h2>
+ <p>เวลาคุณมีปัญหา อยากสอบถาม อยากปรึกษา<br>ขอใบเสนอราคา ใบกำกับภาษี<br>แค่ติดต่อเราผ่าน LineOA<br>ครบจบทุกการติดต่อสอบถามในที่เดียว</p>
+ <a class="btn add" href="https://lin.ee/WPS5oBD">เพิ่มเพื่อน</a></div>
+ <img src="Untitled design - 10.jpeg" alt="">
+</section>
+<section class="center"><h2 class="title">ค่านิยมของเรา</h2><div class="values"><div class="card"><img src="IMG_2168.jpeg" alt=""><p>เต็มที่กับทุกกระบวนการ<br>ผลิตเพื่อชิ้นงานที่มี<br>คุณภาพ</p></div><div class="card"><img src="IMG_2166.jpeg" alt=""><p>ใส่ใจทุกการบริการ<br>พร้อมให้ปรึกษาและพูด<br>คุยอย่างเอาใจใส่</p></div><div class="card"><img src="IMG_2167.jpeg" alt=""><p>ความพอใจของคุณ<br>คือสิ่งสำคัญสำหรับเรา</p></div></div></section>
+<section class="visit">
+ <div class="panel">
+  <h2>ที่อยู่ของเรา</h2>
+  <img src="Untitled design - 15.jpeg" alt="แผนที่บริษัท">
+  <p>หากคุณต้องการนัดพบเจอเราคุณสามารถมาหาเราได้ที่นี่ บริษัทมาวินรุ่งเรืองจำกัด 88/12 หมู่ที่ 4 ตำบลสวนหลวง อำเภอกระทุ่มแบน จังหวัดสมุทรสาคร 74000</p>
+  <div class="actions"><a class="btn meet" href="https://line.me/R/oaMessage/%40110cccci/?ติดต่อนัดพบ">ติดต่อขอนัดพบ</a><a class="btn map" href="https://maps.app.goo.gl/oaLMMwTJJ3pBLwdV9?g_st=ic">แผนที่</a></div>
+ </div>
+ <small>บริษัทเอ็นซีอาร์จำกัด (ncrpackaging) เป็นบริษัทภายใต้บริษัท มาร์วินเจริญรุ่งเรืองจำกัด (Marvin)</small>
+ <h3>ลูกค้าของเรา</h3>
+ <img class="clients" src="IMG_2295.jpeg" alt="โลโก้ลูกค้าของเรา">
+</section>
 </div>
-
+<!-- หน้าติดต่อเรา: ใส่เนื้อหาในกล่องนี้ -->
+<div id="contact" hidden><section class="blank"><h1 class="title">ติดต่อเรา</h1></section></div>
+<!-- หน้าเกี่ยวกับเรา: ใส่เนื้อหาในกล่องนี้ -->
+<div id="about" hidden><section class="blank"><h1 class="title">เกี่ยวกับเรา</h1></section></div>
+</main>
+<div id="site-footer"></div>
 <script>
-/* ---- ใส่ลิงก์ที่นี่ภายหลัง / put links here later ---- */
-const LINKS = {
-  line:  "",  // LineOA (ปุ่ม LineOA บนแถบนำทาง + ปุ่ม "เพิ่มเพื่อน")
-  quote: "",  // ปุ่ม "ขอใบเสนอราคา"
-  more:  ""   // ปุ่ม "ดูผลงานของเราเพิ่มเติม"
-};
-for (const k in LINKS) document.querySelectorAll(".js-"+k).forEach(a=>{ if(LINKS[k]) a.href=LINKS[k]; });
+// แถบนำทางและส่วนท้าย ใช้ร่วมกันทุกหน้า แก้ที่นี่ที่เดียว
+const logo = '<img src="IMG_1991.jpeg" alt="ncrpackaging">';
+const links = '<a href="#contact">ติดต่อเรา</a><a href="#about">เกี่ยวกับเรา</a>';
 
-/* scale the 1440px design to fit the screen width */
-const stage=document.getElementById("stage");
-function fit(){
-  const s=window.innerWidth/1440;
-  stage.style.transform="scale("+s+")";
-  document.body.style.height=(4700*s)+"px";
-  document.body.style.overflowX="hidden";
+document.getElementById('site-nav').innerHTML = `
+<nav class="nav">
+  <a class="logo" href="#home">${logo}</a>
+  <div class="menu">${links}</div>
+  <a class="btn oa" href="https://lin.ee/Vrrk2Q1">LineOA</a>
+</nav>`;
+
+document.getElementById('site-footer').innerHTML = `
+<footer>
+  <b>การขอใบเสนอราคา</b>
+  <ol><li>การขอใบเสนอราคามีการดำเนินงานผ่านไลน์โอเอของบริษัทตามที่ปรากฏบนเว็บไซต์ของบริษัท</li>
+  <li>ราคาของออร์เดอร์อาจมีความแตกต่างกันไป สามารถขึ้นอยู่กับต้นทุนในการผลิตสินค้าแต่ละครั้ง รายละเอียดบนสินค้า ความซับซ้อนในการผลิต รวมถึงจำนวนคำสั่งซื้อ โปรดสอบถามเราเพื่อประเมินและทราบราคา</li></ol>
+  <b>การติดต่อ</b>
+  <ol><li>การติดต่อบริษัทเพื่อเจรจา สามารถทำได้ผ่านช่องทางที่บริษัทแนบให้บนเว็บไซต์ของบริษัทได้โดยตรง</li>
+  <li>หากต้องการนัดพบเจรจาที่ที่ทำการของบริษัทสามารถติดต่อบริษัทผ่านช่องทางต่างๆ เพื่อขอทำนัดในการนัดพบได้</li>
+  <li>วันและเวลาทำการของบริษัทคือวัน จันทร์ - เสาร์ เวลา 09:00 - 17:00</li></ol>
+  <div class="boxes">
+    <div>ติดต่อเรา<br><a href="tel:+66818559242">+66 818559242</a><br>Email : <a href="mailto:ncrpackagingoffice@gmail.com">ncrpackagingoffice@gmail.com</a><br>LineOA ID : @ncrpackaging</div>
+    <div>ที่อยู่ของเรา<br>88/12 หมู่ที่ 4 ตำบลสวนหลวง<br>อำเภอกระทุ่มแบน จังหวัดสมุทรสาคร<br>74000</div>
+    <div class="go"><a href="#home">กลับไปหน้าแรก</a>${links}</div>
+  </div>
+  <div class="end">${logo}<p>©2026 Copyright ncrpackaging all right reserved</p></div>
+</footer>`;
+
+// เลื่อนลง = เฟดหาย, เลื่อนขึ้นเล็กน้อย = กลับมา
+const nav = document.querySelector('.nav');
+let last = 0;
+addEventListener('scroll', () => {
+  const y = Math.max(scrollY, 0);
+  if (y < 10 || last - y > 5) nav.classList.remove('hide');
+  else if (y - last > 5) nav.classList.add('hide');
+  else return;
+  last = y;
+}, { passive: true });
+
+// สลับหน้า: หน้าแรก / ติดต่อเรา / เกี่ยวกับเรา
+function showPage() {
+  const id = ['about', 'contact'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  document.querySelectorAll('main > div').forEach(p => p.hidden = p.id !== id);
+  nav.classList.remove('hide');
+  scrollTo(0, 0);
 }
-addEventListener("resize",fit);fit();
+addEventListener('hashchange', showPage);
+showPage();
 </script>
 </body>
 </html>
