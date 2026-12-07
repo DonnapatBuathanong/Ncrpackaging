@@ -95,6 +95,23 @@ footer ol{padding-left:18px;margin-bottom:8px}
  .visit h3{padding:0}
  .clients{height:auto}
 }
+.contact{padding-top:135px}
+.ccards{display:flex;flex-wrap:wrap;justify-content:center;gap:50px 112px;margin-top:78px}
+.ccard{position:relative;width:315px;max-width:100%;height:500px;background:#f7f7f7;border-radius:25px;overflow:hidden}
+.ccard img{width:100%;height:100%}
+.ccard .btn{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:149px;height:42px;background:#fff}
+.hint{margin-top:30px}
+.sh{font-size:36px;margin:122px 0 36px}
+#cform{width:min(916px,100%);min-height:799px;margin:auto;padding:69px 20px 40px;background:#f7f7f7;border-radius:35px;display:grid;grid-template-columns:repeat(2,minmax(0,390px));justify-content:center;align-content:start;gap:55px 25px;text-align:left}
+.slot{display:block;width:100%;height:47px;padding:0 20px;border:1px solid #000;border-radius:100px;background:#f7f7f7;color:#000;font:inherit;line-height:45px}
+.wide{grid-column:1/-1}
+textarea.slot{line-height:1.5;padding-top:10px;resize:none}
+.multi{position:relative}
+.multi summary{list-style:none;cursor:pointer;overflow:hidden;white-space:nowrap}
+.multi div{position:absolute;z-index:2;width:100%;display:grid;padding:10px 20px;background:#fff;border:1px solid #000;border-radius:20px}
+.send{grid-column:1/-1;justify-self:center;width:183px;height:47px;background:#c10000;border-color:#c10000;color:#fff;font:inherit;cursor:pointer;transition:background .5s,border-color .5s}
+.send.done{background:#000;border-color:#000}
+@media(max-width:860px){#cform{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:30px}}
 </style>
 </head>
 <body>
@@ -154,7 +171,27 @@ footer ol{padding-left:18px;margin-bottom:8px}
 </section>
 </div>
 <!-- หน้าติดต่อเรา: ใส่เนื้อหาในกล่องนี้ -->
-<div id="contact" hidden><section class="blank"><h1 class="title">ติดต่อเรา</h1></section></div>
+<div id="contact" hidden>
+<section class="center contact">
+ <h1 class="title">สวัสดี เราพร้อมที่จะคุยกับคุณ</h1>
+ <p>คุณสามารถติดต่อเราผ่านช่องทางต่างๆ ได้ตามนี้เลย</p>
+ <!-- ใส่ชื่อปุ่มและลิงก์จริงแทน "ปุ่ม 1-3" -->
+ <div class="ccards"><div class="ccard"><img src="Untitled design - 12.jpeg" alt=""><a class="btn" href="#contact">ปุ่ม 1</a></div><div class="ccard"><img src="Untitled design - 13.jpeg" alt=""><a class="btn" href="#contact">ปุ่ม 2</a></div><div class="ccard"><img src="Untitled design - 14.jpeg" alt=""><a class="btn" href="#contact">ปุ่ม 3</a></div></div>
+ <p class="hint">คุณสามารถกดปุ่มแอคชั่นเหล่านี้เพื่อเดินทางไปยังต้นทางได้</p>
+ <h2 class="sh">ส่งแบบฟอร์มถึงเรา</h2>
+ <form id="cform">
+  <input class="slot" type="text" name="firstName" placeholder="ชื่อ" aria-label="ชื่อ" required><input class="slot" type="text" name="lastName" placeholder="นามสกุล" aria-label="นามสกุล" >
+  <input class="slot" type="tel" name="phone" placeholder="เบอร์โทร" aria-label="เบอร์โทร" required><input class="slot" type="email" name="email" placeholder="อีเมล" aria-label="อีเมล" >
+  <input class="slot" type="text" name="channel" placeholder="ช่องทางที่สะดวกให้ติดต่อกลับ" aria-label="ช่องทางที่สะดวกให้ติดต่อกลับ" ><select class="slot" name="province" aria-label="จังหวัด"><option value="">จังหวัด</option><option>กรุงเทพมหานคร</option><option>กระบี่</option><option>กาญจนบุรี</option><option>กาฬสินธุ์</option><option>กำแพงเพชร</option><option>ขอนแก่น</option><option>จันทบุรี</option><option>ฉะเชิงเทรา</option><option>ชลบุรี</option><option>ชัยนาท</option><option>ชัยภูมิ</option><option>ชุมพร</option><option>เชียงราย</option><option>เชียงใหม่</option><option>ตรัง</option><option>ตราด</option><option>ตาก</option><option>นครนายก</option><option>นครปฐม</option><option>นครพนม</option><option>นครราชสีมา</option><option>นครศรีธรรมราช</option><option>นครสวรรค์</option><option>นนทบุรี</option><option>นราธิวาส</option><option>น่าน</option><option>บึงกาฬ</option><option>บุรีรัมย์</option><option>ปทุมธานี</option><option>ประจวบคีรีขันธ์</option><option>ปราจีนบุรี</option><option>ปัตตานี</option><option>พระนครศรีอยุธยา</option><option>พะเยา</option><option>พังงา</option><option>พัทลุง</option><option>พิจิตร</option><option>พิษณุโลก</option><option>เพชรบุรี</option><option>เพชรบูรณ์</option><option>แพร่</option><option>ภูเก็ต</option><option>มหาสารคาม</option><option>มุกดาหาร</option><option>แม่ฮ่องสอน</option><option>ยโสธร</option><option>ยะลา</option><option>ร้อยเอ็ด</option><option>ระนอง</option><option>ระยอง</option><option>ราชบุรี</option><option>ลพบุรี</option><option>ลำปาง</option><option>ลำพูน</option><option>เลย</option><option>ศรีสะเกษ</option><option>สกลนคร</option><option>สงขลา</option><option>สตูล</option><option>สมุทรปราการ</option><option>สมุทรสงคราม</option><option>สมุทรสาคร</option><option>สระแก้ว</option><option>สระบุรี</option><option>สิงห์บุรี</option><option>สุโขทัย</option><option>สุพรรณบุรี</option><option>สุราษฎร์ธานี</option><option>สุรินทร์</option><option>หนองคาย</option><option>หนองบัวลำภู</option><option>อ่างทอง</option><option>อำนาจเจริญ</option><option>อุดรธานี</option><option>อุตรดิตถ์</option><option>อุทัยธานี</option><option>อุบลราชธานี</option></select>
+  <select class="slot" name="topic" aria-label="หัวข้อที่ต้องการติดต่อ"><option value="">หัวข้อที่ต้องการติดต่อ</option><option>ขอใบเสนอราคา</option><option>ปรึกษา</option><option>สอบถามปัญหา</option><option>รายงานปัญหา</option><option>ติดต่อขอนัดพบ</option><option>อื่นๆ</option></select>
+  <details class="multi"><summary class="slot">ประเภทซองบรรจุภัณฑ์ของคุณ</summary><div><label><input type="checkbox" name="bag" value="ถุงซิปล็อก"> ถุงซิปล็อก</label><label><input type="checkbox" name="bag" value="ถุงติดจุก"> ถุงติดจุก</label><label><input type="checkbox" name="bag" value="ถุงซีลกลางพับข้าง"> ถุงซีลกลางพับข้าง</label><label><input type="checkbox" name="bag" value="ถุงติดวาล์ว"> ถุงติดวาล์ว</label><label><input type="checkbox" name="bag" value="ถุงซีล 3-4 ด้าน"> ถุงซีล 3-4 ด้าน</label><label><input type="checkbox" name="bag" value="อื่นๆ"> อื่นๆ</label></div></details>
+  <label class="slot wide">อัพโหลดไฟล์ <input type="file" name="file"></label>
+  <textarea class="slot wide" name="detail" placeholder="รายละเอียดเพิ่มเติม" aria-label="รายละเอียดเพิ่มเติม"></textarea>
+  <button class="btn send">ส่งแบบฟอร์ม</button>
+ </form>
+</section>
+<section class="visit" id="contact-visit"></section>
+</div>
 <!-- หน้าเกี่ยวกับเรา: ใส่เนื้อหาในกล่องนี้ -->
 <div id="about" hidden><section class="blank"><h1 class="title">เกี่ยวกับเรา</h1></section></div>
 </main>
@@ -208,6 +245,43 @@ function showPage() {
 }
 addEventListener('hashchange', showPage);
 showPage();
+
+// ใช้กรอบ "ที่อยู่ของเรา" ชุดเดียวกับหน้าแรก
+document.querySelectorAll('#home .visit .panel, #home .visit small').forEach(el => document.getElementById('contact-visit').append(el.cloneNode(true)));
+
+// ใส่ลิงก์ Google Apps Script ตรงนี้ (สคริปต์ต้องตอบกลับ {"ok":true})
+const FORM_URL = '';
+const form = document.getElementById('cform');
+const send = form.querySelector('.send');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!FORM_URL) return alert('ระบบรับแบบฟอร์มยังไม่เปิดใช้งาน กรุณาติดต่อผ่าน LineOA');
+  const fd = new FormData(form);
+  const data = Object.fromEntries(fd);
+  data.bag = fd.getAll('bag').join(', ');
+  delete data.file;
+  send.disabled = true;
+  try {
+    const file = fd.get('file');
+    if (file.size) {
+      if (file.size > 10e6) throw new Error('big');
+      data.fileName = file.name;
+      data.fileData = await new Promise((ok, no) => {
+        const r = new FileReader();
+        r.onload = () => ok(r.result);
+        r.onerror = no;
+        r.readAsDataURL(file);
+      });
+    }
+    const res = await fetch(FORM_URL, { method: 'POST', body: JSON.stringify(data) });
+    if (!(await res.json()).ok) throw new Error('fail');
+    send.textContent = 'ส่งแล้ว';
+    send.classList.add('done');
+  } catch (err) {
+    send.disabled = false;
+    alert('ส่งไม่สำเร็จ กรุณาลองใหม่ (ไฟล์ต้องไม่เกิน 10MB)');
+  }
+});
 </script>
 </body>
 </html>
